@@ -78,4 +78,66 @@
     <data name="Quality" xml:space="preserve">
         <value>Quality: </value>
     </data>
+    <data name="Settings" xml:space="preserve">
+        <value>Settings</value>
+    </data>
+    <data name="SettingsTitle" xml:space="preserve">
+        <value>Settings</value>
+    </data>
+    <data name="HotkeySettings" xml:space="preserve">
+        <value>Hotkeys...</value>
+    </data>
+    <data name="AutoStart" xml:space="preserve">
+        <value>Launch at Windows startup</value>
+    </data>
+    <data name="OpenSaveFolder" xml:space="preserve">
+        <value>Open save folder</value>
+    </data>
+    <data name="About" xml:space="preserve">
+        <value>About</value>
+    </data>
+    <data name="Save" xml:space="preserve">
+        <value>Save</value>
+    </data>
+    <data name="Cancel" xml:space="preserve">
+        <value>Cancel</value>
+    </data>
+    <data name="Reset" xml:space="preserve">
+        <value>Reset to defaults</value>
+    </data>
+    <data name="HotkeysGroup" xml:space="preserve">
+        <value>Global hotkeys</value>
+    </data>
+    <data name="GeneralGroup" xml:space="preserve">
+        <value>General</value>
+    </data>
+    <data name="HotkeyHint" xml:space="preserve">
+        <value>Click a box and press the key combination. Press Esc to clear.</value>
+    </data>
+    <data name="SaveFolder" xml:space="preserve">
+        <value>Save folder:</value>
+    </data>
+    <data name="Browse" xml:space="preserve">
+        <value>Browse...</value>
+    </data>
+    <data name="UseDesktop" xml:space="preserve">
+        <value>(Desktop)</value>
+    </data>
+    <data name="HotkeyConflictTitle" xml:space="preserve">
+        <value>Hotkey conflict</value>
+    </data>
+    <data name="HotkeyConflictMessage" xml:space="preserve">
+        <value>These hotkeys could not be registered (possibly in use by other apps):</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>About GifCapture</value>
+    </data>
+    <data name="AboutMessage" xml:space="preserve">
+        <value>GifCapture 1.5.0
+
+Quickly capture a desktop area and save it as a GIF.
+
+Developed by Redisant
+Updated by Tudorlin</value>
+    </data>
 </root>

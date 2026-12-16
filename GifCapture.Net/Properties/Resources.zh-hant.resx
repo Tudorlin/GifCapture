@@ -71,4 +71,66 @@
     <data name="Quality" xml:space="preserve">
         <value>圖像質量：</value>
     </data>
+    <data name="Settings" xml:space="preserve">
+        <value>設定</value>
+    </data>
+    <data name="SettingsTitle" xml:space="preserve">
+        <value>設定</value>
+    </data>
+    <data name="HotkeySettings" xml:space="preserve">
+        <value>快捷鍵設定...</value>
+    </data>
+    <data name="AutoStart" xml:space="preserve">
+        <value>開機自啟動</value>
+    </data>
+    <data name="OpenSaveFolder" xml:space="preserve">
+        <value>開啟儲存目錄</value>
+    </data>
+    <data name="About" xml:space="preserve">
+        <value>關於</value>
+    </data>
+    <data name="Save" xml:space="preserve">
+        <value>儲存</value>
+    </data>
+    <data name="Cancel" xml:space="preserve">
+        <value>取消</value>
+    </data>
+    <data name="Reset" xml:space="preserve">
+        <value>恢復預設</value>
+    </data>
+    <data name="HotkeysGroup" xml:space="preserve">
+        <value>全域快捷鍵</value>
+    </data>
+    <data name="GeneralGroup" xml:space="preserve">
+        <value>一般</value>
+    </data>
+    <data name="HotkeyHint" xml:space="preserve">
+        <value>點擊輸入框後按下組合鍵，按 Esc 清除。</value>
+    </data>
+    <data name="SaveFolder" xml:space="preserve">
+        <value>儲存目錄：</value>
+    </data>
+    <data name="Browse" xml:space="preserve">
+        <value>瀏覽...</value>
+    </data>
+    <data name="UseDesktop" xml:space="preserve">
+        <value>（桌面）</value>
+    </data>
+    <data name="HotkeyConflictTitle" xml:space="preserve">
+        <value>快捷鍵衝突</value>
+    </data>
+    <data name="HotkeyConflictMessage" xml:space="preserve">
+        <value>以下快捷鍵註冊失敗（可能已被其他程式佔用）：</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>關於 GifCapture</value>
+    </data>
+    <data name="AboutMessage" xml:space="preserve">
+        <value>GifCapture 1.5.0
+
+快速擷取桌面區域並儲存為 GIF。
+
+原作者：Redisant
+Updated by Tudorlin</value>
+    </data>
 </root>

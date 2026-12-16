@@ -8,6 +8,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using AnimatedGif;
 using GifCapture.Base;
 using GifCapture.Gif;
@@ -25,10 +26,106 @@ namespace GifCapture.Windows
     {
         public static MainWindow Instance { get; private set; }
 
+        private readonly AppSettings _settings;
+        private readonly HotkeyManager _hotkeyManager;
+        private readonly Dictionary<string, Action> _hotkeyHandlers;
+
         public MainWindow()
         {
             Instance = this;
             InitializeComponent();
+
+            _settings = AppSettings.Load();
+            _settings.AutoStart = AutoStartService.IsEnabled();
+            ApplySettingsToViewModel();
+            UpdateAutoStartChecks(_settings.AutoStart);
+
+            _hotkeyHandlers = new Dictionary<string, Action>
+            {
+                { AppSettings.CaptureWindow, () => CaptureWindow_OnClick(this, null) },
+                { AppSettings.CaptureRegion, () => CaptureRegion_OnClick(this, null) },
+                { AppSettings.CaptureScreen, () => CaptureScreen_OnClick(this, null) },
+                { AppSettings.RecordWindow, () => GifWindow_OnClick(this, null) },
+                { AppSettings.RecordRegion, () => GifRegion_OnClick(this, null) },
+                { AppSettings.RecordScreen, () => GifScreen_OnClick(this, null) },
+                { AppSettings.StopRecording, () => StopRecord_OnClick(this, null) }
+            };
+
+            _hotkeyManager = new HotkeyManager(this);
+            SourceInitialized += MainWindow_SourceInitialized;
+        }
+
+        private void MainWindow_SourceInitialized(object sender, EventArgs e)
+        {
+            _hotkeyManager.Initialize(_settings, _hotkeyHandlers);
+            ShowConflictsIfAny();
+        }
+
+        private void ApplyHotkeys()
+        {
+            _hotkeyManager.Apply(_settings, _hotkeyHandlers);
+            ShowConflictsIfAny();
+        }
+
+        private void ShowConflictsIfAny()
+        {
+            if (_hotkeyManager.Conflicts.Count == 0)
+            {
+                return;
+            }
+            var lines = new List<string>();
+            foreach (var action in _hotkeyManager.Conflicts)
+            {
+                lines.Add("• " + action + ": " +
+                          (_settings.Hotkeys.TryGetValue(action, out var hk) ? hk : string.Empty));
+            }
+            MessageBox.Show(
+                Properties.Resources.HotkeyConflictMessage + Environment.NewLine + Environment.NewLine +
+                string.Join(Environment.NewLine, lines),
+                Properties.Resources.HotkeyConflictTitle,
+                MessageBoxButton.OK, MessageBoxImage.Warning);
+        }
+
+        private void ApplySettingsToViewModel()
+        {
+            if (DataContext is MainViewModel vm)
+            {
+                vm.DelayIndex = _settings.DelayIndex;
+                vm.IncludeCursor = _settings.IncludeCursor;
+                vm.Quality = _settings.Quality;
+                vm.Fps = _settings.Fps;
+            }
+        }
+
+        private void CaptureSettingsFromViewModel()
+        {
+            if (DataContext is MainViewModel vm)
+            {
+                _settings.DelayIndex = vm.DelayIndex;
+                _settings.IncludeCursor = vm.IncludeCursor;
+                _settings.Quality = vm.Quality;
+                _settings.Fps = vm.Fps;
+            }
+        }
+
+        private string SaveDirectory
+        {
+            get
+            {
+                var directory = string.IsNullOrWhiteSpace(_settings.SaveDirectory)
+                    ? Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)
+                    : _settings.SaveDirectory;
+                try
+                {
+                    Directory.CreateDirectory(directory);
+                }
+                catch
+                {
+                    // Fall back to Desktop if the configured folder is unusable.
+                    directory = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+                }
+                return directory;
+            }
         }
 
 
@@ -109,7 +206,7 @@ namespace GifCapture.Windows
             {
                 await Task.Run(() =>
                 {
-                    string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+                    string desktop = SaveDirectory;
                     string date = DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss");
                     string file = Path.Combine(desktop, $"{date}.png");
                     bmp.Save(file, ImageFormat.Png);
@@ -148,7 +245,7 @@ namespace GifCapture.Windows
                     }
 
                     Rectangle rectangle = target.Rectangle;
-                    string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+                    string desktop = SaveDirectory;
                     string date = DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss");
                     string file = Path.Combine(desktop, $"{date}.gif");
                     _cts = new CancellationTokenSource();
@@ -178,7 +275,7 @@ namespace GifCapture.Windows
                     Rectangle? rectangle = RegionPickerWindow.PickRegion();
                     if (rectangle == null)
                         return;
-                    string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+                    string desktop = SaveDirectory;
                     string date = DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss");
                     string file = Path.Combine(desktop, $"{date}.gif");
                     _cts = new CancellationTokenSource();
@@ -212,7 +309,7 @@ namespace GifCapture.Windows
                     }
 
                     Rectangle rectangle = target.Rectangle;
-                    string desktop = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
+                    string desktop = SaveDirectory;
                     string date = DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss");
                     string file = Path.Combine(desktop, $"{date}.gif");
                     _cts = new CancellationTokenSource();
@@ -442,8 +539,89 @@ namespace GifCapture.Windows
 
         public void MenuExit_Click(object sender, RoutedEventArgs e)
         {
+            CaptureSettingsFromViewModel();
+            _settings.Save();
+            _hotkeyManager.Dispose();
             _toExit = true;
             Close();
+        }
+
+        private void MenuSettings_OnClick(object sender, RoutedEventArgs e)
+        {
+            CaptureSettingsFromViewModel();
+            var working = _settings.Clone();
+            var window = new SettingsWindow(working)
+            {
+                Owner = this
+            };
+            if (window.ShowDialog() == true)
+            {
+                var previousAutoStart = _settings.AutoStart;
+                _settings.AutoStart = working.AutoStart;
+                _settings.SaveDirectory = working.SaveDirectory;
+                foreach (var action in AppSettings.HotkeyActions)
+                {
+                    _settings.Hotkeys[action] = working.Hotkeys[action];
+                }
+                _settings.Save();
+                UpdateAutoStartChecks(_settings.AutoStart);
+
+                if (previousAutoStart != _settings.AutoStart)
+                {
+                    TryApplyAutoStart(_settings.AutoStart);
+                }
+                ApplyHotkeys();
+            }
+        }
+
+        private void MenuAutoStart_OnClick(object sender, RoutedEventArgs e)
+        {
+            var enabled = sender is MenuItem item && item.IsChecked;
+            TryApplyAutoStart(enabled);
+            _settings.AutoStart = AutoStartService.IsEnabled();
+            _settings.Save();
+            UpdateAutoStartChecks(_settings.AutoStart);
+        }
+
+        private void TryApplyAutoStart(bool enabled)
+        {
+            try
+            {
+                AutoStartService.SetEnabled(enabled);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, Properties.Resources.AutoStart,
+                    MessageBoxButton.OK, MessageBoxImage.Warning);
+            }
+        }
+
+        private void UpdateAutoStartChecks(bool enabled)
+        {
+            AutoStartMenuItem.IsChecked = enabled;
+            TrayAutoStartMenuItem.IsChecked = enabled;
+        }
+
+        private void MenuOpenSaveFolder_OnClick(object sender, RoutedEventArgs e)
+        {
+            var directory = SaveDirectory;
+            Process.Start(new ProcessStartInfo
+            {
+                FileName = directory,
+                UseShellExecute = true
+            });
+        }
+
+        private void MenuAbout_OnClick(object sender, RoutedEventArgs e)
+        {
+            MessageBox.Show(this, Properties.Resources.AboutMessage,
+                Properties.Resources.AboutTitle, MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        protected override void OnClosed(EventArgs e)
+        {
+            _hotkeyManager.Dispose();
+            base.OnClosed(e);
         }
 
         private void GitHubHyperlink_OnClick(object sender, RoutedEventArgs e)
@@ -460,6 +638,16 @@ namespace GifCapture.Windows
         {
             Process process = new Process();
             process.StartInfo = new ProcessStartInfo(Properties.Resources.WebSite)
+            {
+                UseShellExecute = true
+            };
+            process.Start();
+        }
+
+        private void TudorlinHyperlink_OnClick(object sender, RoutedEventArgs e)
+        {
+            Process process = new Process();
+            process.StartInfo = new ProcessStartInfo(@"https://github.com/Tudorlin")
             {
                 UseShellExecute = true
             };

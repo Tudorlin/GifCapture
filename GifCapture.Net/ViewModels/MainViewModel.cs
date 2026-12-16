@@ -10,7 +10,13 @@
             set => Set(ref _recoding, value);
         }
 
-        public readonly int Fps = 10;
+        private int _fps = 10;
+
+        public int Fps
+        {
+            get => _fps;
+            set => Set(ref _fps, value);
+        }
 
         private int _elapsedSeconds;
 

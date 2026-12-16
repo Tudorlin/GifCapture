@@ -458,5 +458,10 @@ namespace GifCapture.Windows
         {
             Process.Start(new ProcessStartInfo(Properties.Resources.WebSite));
         }
+
+        private void TudorlinHyperlink_OnClick(object sender, RoutedEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(@"https://github.com/Tudorlin"));
+        }
     }
 }

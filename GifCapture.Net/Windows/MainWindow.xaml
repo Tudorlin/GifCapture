@@ -145,6 +145,17 @@
     </Style>
   </Window.Resources>
   <StackPanel>
+    <Menu Background="#F7F7F7" BorderThickness="0 0 0 1" BorderBrush="#B9B9B9" Padding="3 2">
+      <MenuItem Header="{x:Static p:Resources.Settings}">
+        <MenuItem Header="{x:Static p:Resources.HotkeySettings}" Click="MenuSettings_OnClick" />
+        <MenuItem x:Name="AutoStartMenuItem" Header="{x:Static p:Resources.AutoStart}"
+                  IsCheckable="True" Click="MenuAutoStart_OnClick" />
+        <MenuItem Header="{x:Static p:Resources.OpenSaveFolder}" Click="MenuOpenSaveFolder_OnClick" />
+        <Separator />
+        <MenuItem Header="{x:Static p:Resources.Exit}" Click="MenuExit_Click" />
+      </MenuItem>
+      <MenuItem Header="{x:Static p:Resources.About}" Click="MenuAbout_OnClick" />
+    </Menu>
     <Border BorderThickness="0" SnapsToDevicePixels="True" Background="White">
       <StackPanel Orientation="Horizontal" Margin="10 10 10 0">
         <Button Style="{StaticResource ButtonStyle1}"
@@ -268,9 +279,11 @@
             Padding="10 2"
             Background="#E9EBEC">
       <TextBlock VerticalAlignment="Center" HorizontalAlignment="Right">
-        Version <Hyperlink NavigateUri="https://github.com/chenjing1294/GifCapture" Click="GitHubHyperlink_OnClick">1.4.0</Hyperlink>,
+        Version <Hyperlink NavigateUri="https://github.com/chenjing1294/GifCapture" Click="GitHubHyperlink_OnClick">1.5.0</Hyperlink>,
         Developed by
-        <Hyperlink NavigateUri="http://www.redisant.cn" Click="WebSiteHyperlink_OnClick">Redisant</Hyperlink>
+        <Hyperlink NavigateUri="http://www.redisant.cn" Click="WebSiteHyperlink_OnClick">Redisant</Hyperlink>,
+        Updated by
+        <Hyperlink NavigateUri="https://github.com/Tudorlin" Click="TudorlinHyperlink_OnClick">Tudorlin</Hyperlink>
       </TextBlock>
     </Border>
     <tb:TaskbarIcon x:Name="TaskbarIcon"
@@ -347,6 +360,12 @@
           <MenuItem Header="{x:Static p:Resources.StopRecording}"
                     Click="StopRecord_OnClick"
                     IsEnabled="{Binding Recoding, Mode=OneWay}" />
+          <Separator Style="{StaticResource MenuSeparatorStyle}" />
+          <MenuItem Header="{x:Static p:Resources.HotkeySettings}" Click="MenuSettings_OnClick" />
+          <MenuItem x:Name="TrayAutoStartMenuItem" Header="{x:Static p:Resources.AutoStart}"
+                    IsCheckable="True" Click="MenuAutoStart_OnClick" />
+          <MenuItem Header="{x:Static p:Resources.OpenSaveFolder}" Click="MenuOpenSaveFolder_OnClick" />
+          <MenuItem Header="{x:Static p:Resources.About}" Click="MenuAbout_OnClick" />
           <Separator Style="{StaticResource MenuSeparatorStyle}" />
           <MenuItem Header="{x:Static p:Resources.Exit}" Click="MenuExit_Click" />
         </ContextMenu>

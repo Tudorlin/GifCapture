@@ -238,5 +238,81 @@ namespace GifCapture.Properties {
                 return ResourceManager.GetString("WebSite", resourceCulture);
             }
         }
+
+        public static string Settings {
+            get { return ResourceManager.GetString("Settings", resourceCulture); }
+        }
+
+        public static string SettingsTitle {
+            get { return ResourceManager.GetString("SettingsTitle", resourceCulture); }
+        }
+
+        public static string HotkeySettings {
+            get { return ResourceManager.GetString("HotkeySettings", resourceCulture); }
+        }
+
+        public static string AutoStart {
+            get { return ResourceManager.GetString("AutoStart", resourceCulture); }
+        }
+
+        public static string OpenSaveFolder {
+            get { return ResourceManager.GetString("OpenSaveFolder", resourceCulture); }
+        }
+
+        public static string About {
+            get { return ResourceManager.GetString("About", resourceCulture); }
+        }
+
+        public static string Save {
+            get { return ResourceManager.GetString("Save", resourceCulture); }
+        }
+
+        public static string Cancel {
+            get { return ResourceManager.GetString("Cancel", resourceCulture); }
+        }
+
+        public static string Reset {
+            get { return ResourceManager.GetString("Reset", resourceCulture); }
+        }
+
+        public static string HotkeysGroup {
+            get { return ResourceManager.GetString("HotkeysGroup", resourceCulture); }
+        }
+
+        public static string GeneralGroup {
+            get { return ResourceManager.GetString("GeneralGroup", resourceCulture); }
+        }
+
+        public static string HotkeyHint {
+            get { return ResourceManager.GetString("HotkeyHint", resourceCulture); }
+        }
+
+        public static string SaveFolder {
+            get { return ResourceManager.GetString("SaveFolder", resourceCulture); }
+        }
+
+        public static string Browse {
+            get { return ResourceManager.GetString("Browse", resourceCulture); }
+        }
+
+        public static string UseDesktop {
+            get { return ResourceManager.GetString("UseDesktop", resourceCulture); }
+        }
+
+        public static string HotkeyConflictTitle {
+            get { return ResourceManager.GetString("HotkeyConflictTitle", resourceCulture); }
+        }
+
+        public static string HotkeyConflictMessage {
+            get { return ResourceManager.GetString("HotkeyConflictMessage", resourceCulture); }
+        }
+
+        public static string AboutTitle {
+            get { return ResourceManager.GetString("AboutTitle", resourceCulture); }
+        }
+
+        public static string AboutMessage {
+            get { return ResourceManager.GetString("AboutMessage", resourceCulture); }
+        }
     }
 }

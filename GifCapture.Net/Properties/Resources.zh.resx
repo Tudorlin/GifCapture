@@ -71,4 +71,66 @@
     <data name="Quality" xml:space="preserve">
         <value>图像质量：</value>
     </data>
+    <data name="Settings" xml:space="preserve">
+        <value>设置</value>
+    </data>
+    <data name="SettingsTitle" xml:space="preserve">
+        <value>设置</value>
+    </data>
+    <data name="HotkeySettings" xml:space="preserve">
+        <value>快捷键设置...</value>
+    </data>
+    <data name="AutoStart" xml:space="preserve">
+        <value>开机自启动</value>
+    </data>
+    <data name="OpenSaveFolder" xml:space="preserve">
+        <value>打开保存目录</value>
+    </data>
+    <data name="About" xml:space="preserve">
+        <value>关于</value>
+    </data>
+    <data name="Save" xml:space="preserve">
+        <value>保存</value>
+    </data>
+    <data name="Cancel" xml:space="preserve">
+        <value>取消</value>
+    </data>
+    <data name="Reset" xml:space="preserve">
+        <value>恢复默认</value>
+    </data>
+    <data name="HotkeysGroup" xml:space="preserve">
+        <value>全局快捷键</value>
+    </data>
+    <data name="GeneralGroup" xml:space="preserve">
+        <value>常规</value>
+    </data>
+    <data name="HotkeyHint" xml:space="preserve">
+        <value>点击输入框后按下组合键，按 Esc 清除。</value>
+    </data>
+    <data name="SaveFolder" xml:space="preserve">
+        <value>保存目录：</value>
+    </data>
+    <data name="Browse" xml:space="preserve">
+        <value>浏览...</value>
+    </data>
+    <data name="UseDesktop" xml:space="preserve">
+        <value>（桌面）</value>
+    </data>
+    <data name="HotkeyConflictTitle" xml:space="preserve">
+        <value>快捷键冲突</value>
+    </data>
+    <data name="HotkeyConflictMessage" xml:space="preserve">
+        <value>以下快捷键注册失败（可能已被其他程序占用）：</value>
+    </data>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>关于 GifCapture</value>
+    </data>
+    <data name="AboutMessage" xml:space="preserve">
+        <value>GifCapture 1.5.0
+
+快速捕获桌面区域并保存为 GIF。
+
+原作者：Redisant
+Updated by Tudorlin</value>
+    </data>
 </root>
