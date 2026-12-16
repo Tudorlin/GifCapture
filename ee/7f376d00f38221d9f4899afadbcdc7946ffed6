@@ -1,0 +1,46 @@
+GifCapture.Net/Controls/HotkeyTextBox.cs
+  h_ca2c34f3898339 1-66
+GifCapture.Net/Properties/Resources.Designer.cs
+  h_ca2c34f3898339 241-316
+GifCapture.Net/Properties/Resources.resx
+  h_ca2c34f3898339 81-142
+GifCapture.Net/Properties/Resources.zh-hant.resx
+  h_ca2c34f3898339 74-135
+GifCapture.Net/Properties/Resources.zh.resx
+  h_ca2c34f3898339 74-135
+GifCapture.Net/Services/AppSettings.cs
+  h_ca2c34f3898339 1-139
+GifCapture.Net/Services/AutoStartService.cs
+  h_ca2c34f3898339 1-55
+GifCapture.Net/Services/HotkeyManager.cs
+  h_ca2c34f3898339 1-134
+GifCapture.Net/Services/HotkeyParser.cs
+  h_ca2c34f3898339 1-123
+GifCapture.Net/ViewModels/MainViewModel.cs
+  h_ca2c34f3898339 13-19
+GifCapture.Net/Windows/MainWindow.xaml
+  h_ca2c34f3898339 148-158,282,284-286,364-369
+GifCapture.Net/Windows/MainWindow.xaml.cs
+  h_ca2c34f3898339 11,29-32,37-128,209,248,278,312,542-544,549-626,646-655
+GifCapture.Net/Windows/SettingsWindow.xaml
+  h_ca2c34f3898339 1-51
+GifCapture.Net/Windows/SettingsWindow.xaml.cs
+  h_ca2c34f3898339 1-117
+GifCapture/Windows/MainWindow.xaml
+  h_ca2c34f3898339 257,259-261
+GifCapture/Windows/MainWindow.xaml.cs
+  h_ca2c34f3898339 461-465
+README.md
+  h_ca2c34f3898339 3,5-8,10,12-15,21,23-91
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ee7f376d00f38221d9f4899afadbcdc7946ffed6",
+  "prompts": {},
+  "humans": {
+    "h_ca2c34f3898339": {
+      "author": "v_vjunyyang <v_vjunyyang@tencent.com>"
+    }
+  }
+}
