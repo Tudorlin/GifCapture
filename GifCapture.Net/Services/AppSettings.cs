@@ -28,6 +28,7 @@ namespace GifCapture.Services
 
         public Dictionary<string, string> Hotkeys { get; set; } = new Dictionary<string, string>();
         public bool AutoStart { get; set; }
+        public bool CopyToClipboard { get; set; }
         public string SaveDirectory { get; set; } = string.Empty;
         public int DelayIndex { get; set; }
         public bool IncludeCursor { get; set; }
@@ -68,6 +69,7 @@ namespace GifCapture.Services
                     if (loaded != null)
                     {
                         settings.AutoStart = loaded.AutoStart;
+                        settings.CopyToClipboard = loaded.CopyToClipboard;
                         settings.SaveDirectory = loaded.SaveDirectory ?? string.Empty;
                         settings.DelayIndex = loaded.DelayIndex;
                         settings.IncludeCursor = loaded.IncludeCursor;

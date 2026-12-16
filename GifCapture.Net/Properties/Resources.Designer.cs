@@ -314,5 +314,25 @@ namespace GifCapture.Properties {
         public static string AboutMessage {
             get { return ResourceManager.GetString("AboutMessage", resourceCulture); }
         }
+
+        public static string ScreenshotTarget {
+            get { return ResourceManager.GetString("ScreenshotTarget", resourceCulture); }
+        }
+
+        public static string SaveToFile {
+            get { return ResourceManager.GetString("SaveToFile", resourceCulture); }
+        }
+
+        public static string CopyToClipboard {
+            get { return ResourceManager.GetString("CopyToClipboard", resourceCulture); }
+        }
+
+        public static string ScreenshotCopied {
+            get { return ResourceManager.GetString("ScreenshotCopied", resourceCulture); }
+        }
+
+        public static string ClipboardFailed {
+            get { return ResourceManager.GetString("ClipboardFailed", resourceCulture); }
+        }
     }
 }

@@ -9,6 +9,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media.Imaging;
 using AnimatedGif;
 using GifCapture.Base;
 using GifCapture.Gif;
@@ -202,19 +203,60 @@ namespace GifCapture.Windows
 
         private async Task SaveScreenShotAsync(IBitmapImage bmp)
         {
-            if (bmp != null)
+            if (bmp == null)
             {
-                await Task.Run(() =>
+                return;
+            }
+
+            if (_settings.CopyToClipboard && TryCopyToClipboard(bmp))
+            {
+                bmp.Dispose();
+                NotificationsService.Notice(Properties.Resources.ScreenshotCopied, string.Empty);
+                return;
+            }
+
+            await Task.Run(() =>
+            {
+                string desktop = SaveDirectory;
+                string date = DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss");
+                string file = Path.Combine(desktop, $"{date}.png");
+                try
                 {
-                    string desktop = SaveDirectory;
-                    string date = DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss");
-                    string file = Path.Combine(desktop, $"{date}.png");
                     bmp.Save(file, ImageFormat.Png);
+                }
+                finally
+                {
                     bmp.Dispose();
-                    Dictionary<string, string> args = new Dictionary<string, string>();
-                    args.Add("imagePath", file);
-                    NotificationsService.Notice(Properties.Resources.ScreenshotSaved, $"{Properties.Resources.SavedPath}{file}", file, args);
-                });
+                }
+                var args = new Dictionary<string, string> { { "imagePath", file } };
+                var message = _settings.CopyToClipboard
+                    ? Properties.Resources.ClipboardFailed + Environment.NewLine + Properties.Resources.SavedPath + file
+                    : Properties.Resources.SavedPath + file;
+                NotificationsService.Notice(Properties.Resources.ScreenshotSaved, message, file, args);
+            });
+        }
+
+        private bool TryCopyToClipboard(IBitmapImage bmp)
+        {
+            try
+            {
+                using (var stream = new MemoryStream())
+                {
+                    bmp.Save(stream, ImageFormat.Png);
+                    stream.Position = 0;
+                    var image = new BitmapImage();
+                    image.BeginInit();
+                    image.CacheOption = BitmapCacheOption.OnLoad;
+                    image.StreamSource = stream;
+                    image.EndInit();
+                    image.Freeze();
+                    Clipboard.SetImage(image);
+                }
+                return true;
+            }
+            catch
+            {
+                return false;
             }
         }
 
@@ -558,6 +600,7 @@ namespace GifCapture.Windows
             {
                 var previousAutoStart = _settings.AutoStart;
                 _settings.AutoStart = working.AutoStart;
+                _settings.CopyToClipboard = working.CopyToClipboard;
                 _settings.SaveDirectory = working.SaveDirectory;
                 foreach (var action in AppSettings.HotkeyActions)
                 {

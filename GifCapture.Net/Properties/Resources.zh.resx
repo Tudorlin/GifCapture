@@ -133,4 +133,19 @@
 原作者：Redisant
 Updated by Tudorlin</value>
     </data>
+    <data name="ScreenshotTarget" xml:space="preserve">
+        <value>截图保存方式：</value>
+    </data>
+    <data name="SaveToFile" xml:space="preserve">
+        <value>保存到文件</value>
+    </data>
+    <data name="CopyToClipboard" xml:space="preserve">
+        <value>复制到剪贴板</value>
+    </data>
+    <data name="ScreenshotCopied" xml:space="preserve">
+        <value>截图已复制到剪贴板</value>
+    </data>
+    <data name="ClipboardFailed" xml:space="preserve">
+        <value>无法访问剪贴板，已改为保存到文件</value>
+    </data>
 </root>

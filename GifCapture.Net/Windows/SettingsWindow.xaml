@@ -16,6 +16,13 @@
         <CheckBox x:Name="AutoStartCheckBox"
                   Content="{x:Static p:Resources.AutoStart}"
                   Margin="0 0 0 10" />
+        <TextBlock Text="{x:Static p:Resources.ScreenshotTarget}" Margin="0 0 0 3" />
+        <StackPanel Orientation="Horizontal" Margin="0 0 10 0">
+          <RadioButton x:Name="SaveToFileRadio" GroupName="ScreenshotTarget"
+                       Content="{x:Static p:Resources.SaveToFile}" Margin="0 0 16 0" />
+          <RadioButton x:Name="CopyToClipboardRadio" GroupName="ScreenshotTarget"
+                       Content="{x:Static p:Resources.CopyToClipboard}" />
+        </StackPanel>
         <TextBlock Text="{x:Static p:Resources.SaveFolder}" Margin="0 0 0 3" />
         <Grid>
           <Grid.ColumnDefinitions>
