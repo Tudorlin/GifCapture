@@ -1,0 +1,28 @@
+GifCapture.Net/Properties/Resources.Designer.cs
+  h_ca2c34f3898339 317-336
+GifCapture.Net/Properties/Resources.resx
+  h_ca2c34f3898339 143-157
+GifCapture.Net/Properties/Resources.zh-hant.resx
+  h_ca2c34f3898339 136-150
+GifCapture.Net/Properties/Resources.zh.resx
+  h_ca2c34f3898339 136-150
+GifCapture.Net/Services/AppSettings.cs
+  h_ca2c34f3898339 31,72
+GifCapture.Net/Windows/MainWindow.xaml.cs
+  h_ca2c34f3898339 12,206,208-223,226-228,230-259,603
+GifCapture.Net/Windows/SettingsWindow.xaml
+  h_ca2c34f3898339 19-25
+GifCapture.Net/Windows/SettingsWindow.xaml.cs
+  h_ca2c34f3898339 22-23,87,117
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "e1452957b6da1b5cf3e7ff98a44d4821242ddb16",
+  "prompts": {},
+  "humans": {
+    "h_ca2c34f3898339": {
+      "author": "v_vjunyyang <v_vjunyyang@tencent.com>"
+    }
+  }
+}
