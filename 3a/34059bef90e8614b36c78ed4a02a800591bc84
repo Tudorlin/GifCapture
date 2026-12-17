@@ -1,0 +1,42 @@
+GifCapture.Net/Properties/Resources.Designer.cs
+  h_514c519889910d 337-400
+GifCapture.Net/Properties/Resources.resx
+  h_514c519889910d 136,158-205
+GifCapture.Net/Properties/Resources.zh-hant.resx
+  h_514c519889910d 1,129,151-198
+GifCapture.Net/Properties/Resources.zh.resx
+  h_514c519889910d 1,129,151-198
+GifCapture.Net/Screen/MouseCursor.cs
+  h_514c519889910d 36-37,55
+GifCapture.Net/Services/AppSettings.cs
+  h_514c519889910d 31,55-56,69-70,74-78
+GifCapture.Net/Windows/MainWindow.xaml
+  h_514c519889910d 282
+GifCapture.Net/Windows/MainWindow.xaml.cs
+  h_514c519889910d 171-174,188-189,203,208-212,219,221-233,237-265,268,270,280-281,650
+GifCapture.Net/Windows/RegionPickerWindow.xaml
+  h_514c519889910d 6-7,25-28,46-66
+GifCapture.Net/Windows/RegionPickerWindow.xaml.cs
+  h_514c519889910d 7,9,27-29,52,54-57,59-63,65-142,173-175,178,211-214,216-251,360,368-369
+GifCapture.Net/Windows/ScreenshotEditorWindow.xaml
+  h_514c519889910d 1-235
+GifCapture.Net/Windows/ScreenshotEditorWindow.xaml.cs
+  h_514c519889910d 1-594
+GifCapture.Net/Windows/SettingsWindow.xaml
+  h_514c519889910d 19-21
+GifCapture.Net/Windows/SettingsWindow.xaml.cs
+  h_514c519889910d 22,86,116
+GifCapture/Windows/MainWindow.xaml
+  h_514c519889910d 257
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3a34059bef90e8614b36c78ed4a02a800591bc84",
+  "prompts": {},
+  "humans": {
+    "h_514c519889910d": {
+      "author": "Tudorlin <Tudorlin@users.noreply.github.com>"
+    }
+  }
+}
