@@ -19,8 +19,7 @@ namespace GifCapture.Windows
             InitializeComponent();
             _settings = settings;
             AutoStartCheckBox.IsChecked = settings.AutoStart;
-            SaveToFileRadio.IsChecked = !settings.CopyToClipboard;
-            CopyToClipboardRadio.IsChecked = settings.CopyToClipboard;
+            EnableEditorCheckBox.IsChecked = settings.EnableEditor;
             SaveFolderTextBox.Text = settings.SaveDirectory;
             BuildHotkeyRows();
         }
@@ -84,7 +83,7 @@ namespace GifCapture.Windows
         private void Save_OnClick(object sender, RoutedEventArgs e)
         {
             _settings.AutoStart = AutoStartCheckBox.IsChecked == true;
-            _settings.CopyToClipboard = CopyToClipboardRadio.IsChecked == true;
+            _settings.EnableEditor = EnableEditorCheckBox.IsChecked == true;
             _settings.SaveDirectory = SaveFolderTextBox.Text.Trim();
             foreach (var action in AppSettings.HotkeyActions)
             {
@@ -114,7 +113,7 @@ namespace GifCapture.Windows
                 }
             }
             AutoStartCheckBox.IsChecked = false;
-            SaveToFileRadio.IsChecked = true;
+            EnableEditorCheckBox.IsChecked = true;
             SaveFolderTextBox.Text = string.Empty;
         }
     }

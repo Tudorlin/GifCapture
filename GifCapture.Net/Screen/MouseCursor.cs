@@ -33,14 +33,9 @@ namespace GifCapture.Screen
             {
                 using (bmp)
                 {
-                    // SolidBrush solidBrush = new SolidBrush(Color.FromArgb(200, 191, 222, 179));
-                    Pen pen = new Pen(Color.Red);
-                    int width = 32;
-                    // g.FillEllipse(solidBrush, location.X - width, location.Y - width, width * 2, width * 2);
-                    g.DrawEllipse(pen, location.X - width, location.Y - width, width * 2, width * 2);
+                    // Only draw the real cursor icon. The old red highlight circle around the
+                    // cursor looked like a stray ellipse burned into every screenshot.
                     g.DrawImage(bmp, new Rectangle(location, bmp.Size));
-                    // solidBrush.Dispose();
-                    pen.Dispose();
                 }
             }
             catch (ArgumentException)
@@ -57,13 +52,7 @@ namespace GifCapture.Screen
 
             try
             {
-                // Select DC_PEN so you can change the color of the pen with COLORREF SetDCPenColor(HDC hdc, COLORREF color)
-                Gdi32.SelectObject(deviceContext, Gdi32.GetStockObject(StockObjects.DC_PEN));
-                Gdi32.SelectObject(deviceContext, Gdi32.GetStockObject(StockObjects.NULL_BRUSH));
-                // Gdi32.SetDCBrushColor(deviceContext, 0x0000FF00); // 0x00bbggrr
-                Gdi32.SetDCPenColor(deviceContext, 0x000000FF);
-                int width = 32;
-                Gdi32.Ellipse(deviceContext, location.X - width, location.Y - width, location.X + width, location.Y + width);
+                // Only draw the real cursor icon; the old red highlight circle is intentionally removed.
                 User32.DrawIconEx(deviceContext,
                     location.X, location.Y,
                     hIcon,

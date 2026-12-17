@@ -334,5 +334,69 @@ namespace GifCapture.Properties {
         public static string ClipboardFailed {
             get { return ResourceManager.GetString("ClipboardFailed", resourceCulture); }
         }
+
+        public static string EnableEditor {
+            get { return ResourceManager.GetString("EnableEditor", resourceCulture); }
+        }
+
+        public static string ToolRect {
+            get { return ResourceManager.GetString("ToolRect", resourceCulture); }
+        }
+
+        public static string ToolEllipse {
+            get { return ResourceManager.GetString("ToolEllipse", resourceCulture); }
+        }
+
+        public static string ToolArrow {
+            get { return ResourceManager.GetString("ToolArrow", resourceCulture); }
+        }
+
+        public static string ToolPen {
+            get { return ResourceManager.GetString("ToolPen", resourceCulture); }
+        }
+
+        public static string ToolMosaic {
+            get { return ResourceManager.GetString("ToolMosaic", resourceCulture); }
+        }
+
+        public static string ToolColor {
+            get { return ResourceManager.GetString("ToolColor", resourceCulture); }
+        }
+
+        public static string ToolUndo {
+            get { return ResourceManager.GetString("ToolUndo", resourceCulture); }
+        }
+
+        public static string EditorHint {
+            get { return ResourceManager.GetString("EditorHint", resourceCulture); }
+        }
+
+        public static string ColorRed {
+            get { return ResourceManager.GetString("ColorRed", resourceCulture); }
+        }
+
+        public static string ColorYellow {
+            get { return ResourceManager.GetString("ColorYellow", resourceCulture); }
+        }
+
+        public static string ColorGreen {
+            get { return ResourceManager.GetString("ColorGreen", resourceCulture); }
+        }
+
+        public static string ColorBlue {
+            get { return ResourceManager.GetString("ColorBlue", resourceCulture); }
+        }
+
+        public static string ColorWhite {
+            get { return ResourceManager.GetString("ColorWhite", resourceCulture); }
+        }
+
+        public static string ColorBlack {
+            get { return ResourceManager.GetString("ColorBlack", resourceCulture); }
+        }
+
+        public static string SaveAs {
+            get { return ResourceManager.GetString("SaveAs", resourceCulture); }
+        }
     }
 }

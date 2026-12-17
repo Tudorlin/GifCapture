@@ -133,7 +133,7 @@
         <value>About GifCapture</value>
     </data>
     <data name="AboutMessage" xml:space="preserve">
-        <value>GifCapture 1.5.0
+        <value>GifCapture 1.5.2
 
 Quickly capture a desktop area and save it as a GIF.
 
@@ -154,5 +154,53 @@ Updated by Tudorlin</value>
     </data>
     <data name="ClipboardFailed" xml:space="preserve">
         <value>Could not access the clipboard. Saved to file instead.</value>
+    </data>
+    <data name="EnableEditor" xml:space="preserve">
+        <value>Open editor after capture (annotate / mosaic)</value>
+    </data>
+    <data name="ToolRect" xml:space="preserve">
+        <value>Rectangle</value>
+    </data>
+    <data name="ToolEllipse" xml:space="preserve">
+        <value>Ellipse</value>
+    </data>
+    <data name="ToolArrow" xml:space="preserve">
+        <value>Arrow</value>
+    </data>
+    <data name="ToolPen" xml:space="preserve">
+        <value>Freehand</value>
+    </data>
+    <data name="ToolMosaic" xml:space="preserve">
+        <value>Mosaic</value>
+    </data>
+    <data name="ToolColor" xml:space="preserve">
+        <value>Color</value>
+    </data>
+    <data name="ToolUndo" xml:space="preserve">
+        <value>Undo</value>
+    </data>
+    <data name="EditorHint" xml:space="preserve">
+        <value>Drag to draw · Enter = confirm · Esc = cancel · Ctrl+Z = undo</value>
+    </data>
+    <data name="ColorRed" xml:space="preserve">
+        <value>Red</value>
+    </data>
+    <data name="ColorYellow" xml:space="preserve">
+        <value>Yellow</value>
+    </data>
+    <data name="ColorGreen" xml:space="preserve">
+        <value>Green</value>
+    </data>
+    <data name="ColorBlue" xml:space="preserve">
+        <value>Blue</value>
+    </data>
+    <data name="ColorWhite" xml:space="preserve">
+        <value>White</value>
+    </data>
+    <data name="ColorBlack" xml:space="preserve">
+        <value>Black</value>
+    </data>
+    <data name="SaveAs" xml:space="preserve">
+        <value>Save as file...</value>
     </data>
 </root>

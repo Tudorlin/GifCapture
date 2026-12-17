@@ -4,7 +4,9 @@ using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using GifCapture.Base;
@@ -22,6 +24,9 @@ namespace GifCapture.Windows
     {
         private readonly IWindow[] _windows;
         private readonly IPlatformServices _platformServices;
+        private byte[] _pixelBytes;
+        private int _pixelStride;
+        private int _pixelWidth, _pixelHeight;
         private Predicate<IWindow> Predicate { get; set; }
 
         public RegionPickerWindow()
@@ -44,18 +49,97 @@ namespace GifCapture.Windows
         void UpdateBackground()
         {
             using (IBitmapImage b = ScreenShot.Capture())
+            using (var bitmap = ToBitmap(b))
             {
-                using (Stream stream = new MemoryStream())
+                // Cache raw pixels once for O(1) color sampling during mouse move.
+                var rect = new Rectangle(0, 0, bitmap.Width, bitmap.Height);
+                var data = bitmap.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+                try
                 {
-                    b.Save(stream, ImageFormat.Bmp);
-                    stream.Seek(0, SeekOrigin.Begin);
-                    BitmapImage bitmapImage = new BitmapImage();
-                    bitmapImage.BeginInit();
-                    bitmapImage.CacheOption = BitmapCacheOption.OnLoad;
-                    bitmapImage.StreamSource = stream;
-                    bitmapImage.EndInit();
-                    BgImg.Source = bitmapImage;
+                    _pixelStride = data.Stride;
+                    _pixelWidth = bitmap.Width;
+                    _pixelHeight = bitmap.Height;
+                    _pixelBytes = new byte[_pixelStride * _pixelHeight];
+                    Marshal.Copy(data.Scan0, _pixelBytes, 0, _pixelBytes.Length);
                 }
+                finally
+                {
+                    bitmap.UnlockBits(data);
+                }
+
+                var bright = ToBitmapSource(bitmap);
+                HighlightImg.Source = bright;
+                BgImg.Source = Darken(bright);
+            }
+        }
+
+        private static BitmapSource ToBitmapSource(IBitmapImage source)
+        {
+            if (source is DrawingImage drawing && drawing.Image is Bitmap image)
+            {
+                return ToBitmapSource(image);
+            }
+            using (var stream = new MemoryStream())
+            {
+                source.Save(stream, ImageFormat.Png);
+                stream.Position = 0;
+                return ToBitmapSource(new Bitmap(stream));
+            }
+        }
+
+        private static BitmapSource ToBitmapSource(Bitmap bitmap)
+        {
+            var rect = new Rectangle(0, 0, bitmap.Width, bitmap.Height);
+            var data = bitmap.LockBits(rect, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+            try
+            {
+                int stride = data.Stride;
+                var buffer = new byte[stride * bitmap.Height];
+                Marshal.Copy(data.Scan0, buffer, 0, buffer.Length);
+                var result = BitmapSource.Create(bitmap.Width, bitmap.Height, 96, 96,
+                    System.Windows.Media.PixelFormats.Bgra32, null, buffer, stride);
+                result.Freeze();
+                return result;
+            }
+            finally
+            {
+                bitmap.UnlockBits(data);
+            }
+        }
+
+        /// <summary>
+        /// Pre-darken the whole screenshot once so no semi-transparent WPF overlays are needed
+        /// during selection (which would force the window into slow software rendering).
+        /// </summary>
+        private static BitmapSource Darken(BitmapSource source)
+        {
+            int w = source.PixelWidth;
+            int h = source.PixelHeight;
+            var buffer = new byte[w * h * 4];
+            source.CopyPixels(buffer, w * 4, 0);
+            for (int i = 0; i < buffer.Length; i += 4)
+            {
+                buffer[i] = (byte)(buffer[i] * 0.45);
+                buffer[i + 1] = (byte)(buffer[i + 1] * 0.45);
+                buffer[i + 2] = (byte)(buffer[i + 2] * 0.45);
+            }
+            var result = BitmapSource.Create(w, h, 96, 96,
+                System.Windows.Media.PixelFormats.Bgra32, null, buffer, w * 4);
+            result.Freeze();
+            return result;
+        }
+
+        private static Bitmap ToBitmap(IBitmapImage source)
+        {
+            if (source is DrawingImage drawing && drawing.Image is Bitmap image)
+            {
+                return new Bitmap(image);
+            }
+            using (var stream = new MemoryStream())
+            {
+                source.Save(stream, ImageFormat.Png);
+                stream.Position = 0;
+                return new Bitmap(stream);
             }
         }
 
@@ -81,17 +165,17 @@ namespace GifCapture.Windows
                     0,
                     0);
                 SizeTextBlock.Visibility = Visibility.Visible;
-
-                System.Drawing.Point point = _platformServices.CursorPosition;
-                Magnifier.UpdatePositionTextBlock(new Point(point.X, point.Y), new System.Windows.Size(r.Width, r.Height));
             }
         }
 
         void WindowMouseMove(object sender, MouseEventArgs e)
         {
+            Point pos = e.GetPosition(RootGrid);
+            UpdateCursorInfo(pos);
+
             if (_isDragging)
             {
-                _end = e.GetPosition(RootGrid);
+                _end = pos;
                 Rect? r = GetRegion();
                 UpdateSizeDisplay(r);
                 if (r == null)
@@ -99,10 +183,7 @@ namespace GifCapture.Windows
                     Unhighlight();
                     return;
                 }
-
                 HighlightRegion(r.Value);
-                UpdateViewBox(_platformServices.CursorPosition);
-                Magnifier.HideRectangle();
             }
             else
             {
@@ -123,15 +204,51 @@ namespace GifCapture.Windows
                     Rect r = rect.Value;
                     UpdateSizeDisplay(r);
                     HighlightRegion(r);
-                    UpdateViewBox(point);
-                    Magnifier.ShowRectangle();
                 }
             }
         }
 
-        void UpdateViewBox(System.Drawing.Point point)
+        /// <summary>
+        /// Show a small cursor-following window with screen coordinates and the pixel color (HEX/RGB).
+        /// </summary>
+        void UpdateCursorInfo(Point pos)
         {
-            Magnifier.UpdateViewBox(new System.Windows.Point(point.X - 25, point.Y - 25), new System.Windows.Size(51, 51));
+            var cursor = _platformServices.CursorPosition;
+            CursorCoordText.Text = $"X:{cursor.X}  Y:{cursor.Y}";
+
+            string hex = "-- ----";
+            string rgb = "RGB(-,-,-)";
+            if (_pixelBytes != null)
+            {
+                int imgX = (int)Math.Round(pos.X / Math.Max(1.0, RootGrid.ActualWidth) * _pixelWidth);
+                int imgY = (int)Math.Round(pos.Y / Math.Max(1.0, RootGrid.ActualHeight) * _pixelHeight);
+                imgX = Math.Max(0, Math.Min(_pixelWidth - 1, imgX));
+                imgY = Math.Max(0, Math.Min(_pixelHeight - 1, imgY));
+
+                int offset = imgY * _pixelStride + imgX * 4;
+                byte b = _pixelBytes[offset];
+                byte g = _pixelBytes[offset + 1];
+                byte r = _pixelBytes[offset + 2];
+                hex = $"#{r:X2}{g:X2}{b:X2}";
+                rgb = $"RGB({r},{g},{b})";
+                ColorSwatch.Background = new System.Windows.Media.SolidColorBrush(
+                    System.Windows.Media.Color.FromArgb(255, r, g, b));
+            }
+            CursorColorText.Text = hex + "  " + rgb;
+
+            CursorInfo.Visibility = Visibility.Visible;
+            double left = pos.X + 18;
+            double top = pos.Y + 18;
+            if (left + CursorInfo.ActualWidth > Width)
+            {
+                left = pos.X - CursorInfo.ActualWidth - 18;
+            }
+            if (top + CursorInfo.ActualHeight > Height)
+            {
+                top = pos.Y - CursorInfo.ActualHeight - 18;
+            }
+            Canvas.SetLeft(CursorInfo, left);
+            Canvas.SetTop(CursorInfo, top);
         }
 
         Rect? GetSelectedWindowRectangle()
@@ -240,7 +357,7 @@ namespace GifCapture.Windows
         void Unhighlight()
         {
             StripedBorder.Visibility = Visibility.Collapsed;
-            PuncturedRegion.Region = null;
+            HighlightImg.Clip = null;
         }
 
         void HighlightRegion(Rect region)
@@ -248,25 +365,9 @@ namespace GifCapture.Windows
             StripedBorder.Margin = new Thickness(region.X, region.Y, 0, 0);
             StripedBorder.Width = region.Width;
             StripedBorder.Height = region.Height;
-            PuncturedRegion.Region = region;
+            // Clip is applied on the render thread — no layout pass per mouse move.
+            HighlightImg.Clip = new System.Windows.Media.RectangleGeometry(region);
             StripedBorder.Visibility = Visibility.Visible;
-        }
-
-        private void Magnifier_OnMouseMove(object sender, MouseEventArgs e)
-        {
-            if (sender is Magnifier magnifier)
-            {
-                if (magnifier.HorizontalAlignment == HorizontalAlignment.Right && magnifier.VerticalAlignment == VerticalAlignment.Bottom)
-                {
-                    magnifier.HorizontalAlignment = HorizontalAlignment.Left;
-                    magnifier.VerticalAlignment = VerticalAlignment.Top;
-                }
-                else
-                {
-                    magnifier.HorizontalAlignment = HorizontalAlignment.Right;
-                    magnifier.VerticalAlignment = VerticalAlignment.Bottom;
-                }
-            }
         }
     }
 }

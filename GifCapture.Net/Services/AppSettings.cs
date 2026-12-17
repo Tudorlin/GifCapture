@@ -28,7 +28,7 @@ namespace GifCapture.Services
 
         public Dictionary<string, string> Hotkeys { get; set; } = new Dictionary<string, string>();
         public bool AutoStart { get; set; }
-        public bool CopyToClipboard { get; set; }
+        public bool EnableEditor { get; set; }
         public string SaveDirectory { get; set; } = string.Empty;
         public int DelayIndex { get; set; }
         public bool IncludeCursor { get; set; }
@@ -52,7 +52,8 @@ namespace GifCapture.Services
                     { RecordRegion, "Ctrl+Alt+Shift+D" },
                     { RecordScreen, "Ctrl+Alt+Shift+F" },
                     { StopRecording, "Ctrl+Alt+Shift+Q" }
-                }
+                },
+                EnableEditor = true
             };
             Normalize(settings);
             return settings;
@@ -65,11 +66,16 @@ namespace GifCapture.Services
             {
                 if (File.Exists(SettingsPath))
                 {
-                    var loaded = JsonSerializer.Deserialize<AppSettings>(File.ReadAllText(SettingsPath));
+                    var json = File.ReadAllText(SettingsPath);
+                    var loaded = JsonSerializer.Deserialize<AppSettings>(json);
                     if (loaded != null)
                     {
                         settings.AutoStart = loaded.AutoStart;
-                        settings.CopyToClipboard = loaded.CopyToClipboard;
+                        // Missing key in older settings files means "not opted out" -> keep default true.
+                        if (json.IndexOf("EnableEditor", StringComparison.OrdinalIgnoreCase) >= 0)
+                        {
+                            settings.EnableEditor = loaded.EnableEditor;
+                        }
                         settings.SaveDirectory = loaded.SaveDirectory ?? string.Empty;
                         settings.DelayIndex = loaded.DelayIndex;
                         settings.IncludeCursor = loaded.IncludeCursor;

@@ -168,7 +168,10 @@ namespace GifCapture.Windows
 
                     if (bitmapImage != null)
                     {
-                        await SaveScreenShotAsync(bitmapImage);
+                        Rectangle sourceRect = window.Handle == platformServices.DesktopWindow.Handle
+                            ? platformServices.DesktopRectangle
+                            : window.Rectangle;
+                        await HandleCapturedImageAsync(bitmapImage, sourceRect);
                     }
                 }
             }
@@ -182,7 +185,8 @@ namespace GifCapture.Windows
                 Rectangle? region = RegionPickerWindow.PickRegion();
                 if (region != null)
                 {
-                    await SaveScreenShotAsync(ScreenShot.Capture(region.Value, mainViewModel.IncludeCursor));
+                    await HandleCapturedImageAsync(
+                        ScreenShot.Capture(region.Value, mainViewModel.IncludeCursor), region.Value);
                 }
             }
         }
@@ -196,30 +200,74 @@ namespace GifCapture.Windows
                 if (screen != null)
                 {
                     IBitmapImage img = ScreenShot.Capture(screen.Rectangle, mainViewModel.IncludeCursor);
-                    await SaveScreenShotAsync(img);
+                    await HandleCapturedImageAsync(img, screen.Rectangle);
                 }
             }
         }
 
-        private async Task SaveScreenShotAsync(IBitmapImage bmp)
+        /// <summary>
+        /// Optionally opens the annotation editor, then applies the save/clipboard setting.
+        /// Ownership of bmp is transferred to this method.
+        /// </summary>
+        private async Task HandleCapturedImageAsync(IBitmapImage bmp, Rectangle sourceRect)
         {
             if (bmp == null)
             {
                 return;
             }
 
-            if (_settings.CopyToClipboard && TryCopyToClipboard(bmp))
+            if (_settings.EnableEditor)
             {
-                bmp.Dispose();
-                NotificationsService.Notice(Properties.Resources.ScreenshotCopied, string.Empty);
+                var editor = new ScreenshotEditorWindow(bmp, sourceRect);
+                if (editor.ShowDialog() == true && editor.Result != null)
+                {
+                    if (editor.Action == ScreenshotEditorWindow.EditorAction.SaveToFile)
+                    {
+                        await SaveScreenShotToFileAsync(editor.Result);
+                    }
+                    else
+                    {
+                        CopyToClipboard(editor.Result);
+                    }
+                }
+                // ScreenshotEditorWindow disposes the source bitmap in its constructor.
                 return;
             }
 
+            // Editor disabled: always copy to the clipboard, silently.
+            CopyToClipboard(bmp);
+        }
+
+        /// <summary>
+        /// Copy the screenshot to the clipboard without showing a notification.
+        /// Falls back to saving a file if the clipboard is unavailable.
+        /// </summary>
+        private void CopyToClipboard(IBitmapImage bmp)
+        {
+            if (bmp == null)
+            {
+                return;
+            }
+            if (!TryCopyToClipboard(bmp))
+            {
+                // Best effort: save to file so the capture is not lost.
+                _ = SaveScreenShotToFileAsync(bmp, Properties.Resources.ClipboardFailed);
+                return;
+            }
+            bmp.Dispose();
+        }
+
+        private async Task SaveScreenShotToFileAsync(IBitmapImage bmp, string prefix = null)
+        {
+            if (bmp == null)
+            {
+                return;
+            }
             await Task.Run(() =>
             {
-                string desktop = SaveDirectory;
+                string directory = SaveDirectory;
                 string date = DateTime.Now.ToString("yyyy-MM-dd-HH-mm-ss");
-                string file = Path.Combine(desktop, $"{date}.png");
+                string file = Path.Combine(directory, $"{date}.png");
                 try
                 {
                     bmp.Save(file, ImageFormat.Png);
@@ -229,9 +277,8 @@ namespace GifCapture.Windows
                     bmp.Dispose();
                 }
                 var args = new Dictionary<string, string> { { "imagePath", file } };
-                var message = _settings.CopyToClipboard
-                    ? Properties.Resources.ClipboardFailed + Environment.NewLine + Properties.Resources.SavedPath + file
-                    : Properties.Resources.SavedPath + file;
+                var message = (prefix != null ? prefix + Environment.NewLine : string.Empty)
+                              + Properties.Resources.SavedPath + file;
                 NotificationsService.Notice(Properties.Resources.ScreenshotSaved, message, file, args);
             });
         }
@@ -600,7 +647,7 @@ namespace GifCapture.Windows
             {
                 var previousAutoStart = _settings.AutoStart;
                 _settings.AutoStart = working.AutoStart;
-                _settings.CopyToClipboard = working.CopyToClipboard;
+                _settings.EnableEditor = working.EnableEditor;
                 _settings.SaveDirectory = working.SaveDirectory;
                 foreach (var action in AppSettings.HotkeyActions)
                 {

@@ -1,4 +1,4 @@
-<root>
+﻿<root>
     <resheader name="resmimetype">
         <value>text/microsoft-resx</value>
     </resheader>
@@ -126,7 +126,7 @@
         <value>關於 GifCapture</value>
     </data>
     <data name="AboutMessage" xml:space="preserve">
-        <value>GifCapture 1.5.0
+        <value>GifCapture 1.5.2
 
 快速擷取桌面區域並儲存為 GIF。
 
@@ -147,5 +147,53 @@ Updated by Tudorlin</value>
     </data>
     <data name="ClipboardFailed" xml:space="preserve">
         <value>無法存取剪貼簿，已改為儲存至檔案</value>
+    </data>
+    <data name="EnableEditor" xml:space="preserve">
+        <value>擷取後開啟編輯器（標註 / 馬賽克）</value>
+    </data>
+    <data name="ToolRect" xml:space="preserve">
+        <value>矩形</value>
+    </data>
+    <data name="ToolEllipse" xml:space="preserve">
+        <value>橢圓</value>
+    </data>
+    <data name="ToolArrow" xml:space="preserve">
+        <value>箭頭</value>
+    </data>
+    <data name="ToolPen" xml:space="preserve">
+        <value>畫筆</value>
+    </data>
+    <data name="ToolMosaic" xml:space="preserve">
+        <value>馬賽克</value>
+    </data>
+    <data name="ToolColor" xml:space="preserve">
+        <value>顏色</value>
+    </data>
+    <data name="ToolUndo" xml:space="preserve">
+        <value>復原</value>
+    </data>
+    <data name="EditorHint" xml:space="preserve">
+        <value>拖曳繪製 · Enter 確定 · Esc 取消 · Ctrl+Z 復原</value>
+    </data>
+    <data name="ColorRed" xml:space="preserve">
+        <value>紅</value>
+    </data>
+    <data name="ColorYellow" xml:space="preserve">
+        <value>黃</value>
+    </data>
+    <data name="ColorGreen" xml:space="preserve">
+        <value>綠</value>
+    </data>
+    <data name="ColorBlue" xml:space="preserve">
+        <value>藍</value>
+    </data>
+    <data name="ColorWhite" xml:space="preserve">
+        <value>白</value>
+    </data>
+    <data name="ColorBlack" xml:space="preserve">
+        <value>黑</value>
+    </data>
+    <data name="SaveAs" xml:space="preserve">
+        <value>另存新檔...</value>
     </data>
 </root>
